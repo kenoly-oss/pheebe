@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hey pheebee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF7EE;
+    --navy:#243B55;
+    --coral:#FF6F5E;
+    --mint:#3FBF9F;
+    --yellow:#FFC857;
+    --ink:#2B2320;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Quicksand', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2{font-family:'Baloo 2', sans-serif; margin:0;}
+  .page{
+    min-height:100vh;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:32px 20px;
+    position:relative;
+  }
+  .page.active{display:flex;}
+  .doodle{position:absolute; opacity:0.9; pointer-events:none;}
+
+  /* PAGE 1 */
+  #p1{background:var(--navy); color:var(--cream);}
+  #p1 .eyebrow{
+    font-family:'Baloo 2'; font-size:14px; letter-spacing:0.08em;
+    color:var(--yellow); text-transform:uppercase; margin-bottom:14px;
+  }
+  #p1 h1{font-size:clamp(38px,9vw,64px); line-height:1.05;}
+  #p1 h1 span{color:var(--coral);}
+  #p1 p{max-width:38ch; margin:18px auto 0; font-size:16px; opacity:0.85;}
+  .torn-note{
+    background:var(--cream); color:var(--ink);
+    max-width:320px; margin-top:34px; padding:20px 24px;
+    transform:rotate(-2deg);
+    font-family:'Baloo 2'; font-size:15px;
+    box-shadow:0 10px 24px rgba(0,0,0,0.25);
+    clip-path: polygon(0% 4%, 6% 0%, 20% 3%, 35% 0%, 50% 2%, 65% 0%, 80% 3%, 94% 0%, 100% 5%, 98% 100%, 80% 97%, 60% 100%, 40% 97%, 20% 100%, 2% 97%);
+  }
+
+  /* SHARED BTN */
+  .btn{
+    font-family:'Baloo 2'; font-size:16px; font-weight:700;
+    padding:14px 30px; border-radius:999px; border:none;
+    cursor:pointer; margin-top:32px;
+  }
+  .btn-coral{background:var(--coral); color:#fff;}
+  .btn-coral:hover{background:#e85c4c;}
+  .btn-ghost{background:transparent; border:2px solid rgba(255,255,255,0.5); color:var(--cream); margin-top:14px;}
+  .btn-ghost:hover{border-color:var(--yellow); color:var(--yellow);}
+
+  /* PAGE 2 */
+  #p2{background:var(--cream);}
+  #p2 .eyebrow{color:var(--coral);}
+  #p2 h2{font-size:clamp(28px,6vw,44px); margin-bottom:36px; color:var(--navy);}
+  .fact-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:16px;
+    max-width:520px; width:100%;
+  }
+  @media(max-width:520px){ .fact-grid{grid-template-columns:1fr;} }
+  .fact-card{
+    background:#fff; border:2.5px solid var(--navy);
+    border-radius:16px; padding:20px; text-align:left;
+  }
+  .fact-card .n{font-family:'Baloo 2'; font-size:12px; color:var(--coral);}
+  .fact-card p{margin:8px 0 0; font-size:14.5px; line-height:1.5;}
+
+  /* PAGE 3 */
+  #p3{background:var(--navy); color:var(--cream);}
+  #p3 .eyebrow{color:var(--mint);}
+  #p3 h2{font-size:clamp(28px,6vw,44px); margin-bottom:30px;}
+  .reason-list{max-width:420px; text-align:left; width:100%;}
+  .reason{
+    display:flex; gap:14px; align-items:flex-start;
+    padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.15);
+    font-size:15.5px;
+  }
+  .reason .mark{color:var(--coral); font-size:18px; flex-shrink:0;}
+
+  /* PAGE 4 */
+  #p4{background:var(--coral); color:#fff;}
+  #p4 h2{font-size:clamp(32px,8vw,54px); line-height:1.1;}
+  #p4 p{max-width:32ch; margin:14px auto 0; opacity:0.92;}
+  .ask-row{
+    display:flex; gap:18px; margin-top:38px; position:relative;
+    min-height:70px; align-items:center;
+  }
+  #yesBtn{background:var(--navy); color:#fff; font-family:'Baloo 2'; font-weight:700;
+    font-size:18px; padding:16px 38px; border-radius:999px; border:none; cursor:pointer;}
+  #yesBtn:hover{background:#1a2b40;}
+  #noBtn{background:#fff; color:var(--coral); font-family:'Baloo 2'; font-weight:700;
+    font-size:16px; padding:14px 28px; border-radius:999px; border:none; cursor:pointer;
+    position:relative; transition:transform 0.15s ease;}
+
+  #successPage{background:var(--mint); color:var(--navy);}
+  #successPage h2{font-size:clamp(34px,8vw,56px);}
+  #successPage p{max-width:34ch; margin:16px auto 0; font-size:16px;}
+
+  .dots{display:flex; gap:8px; margin-top:28px;}
+  .dot{width:8px; height:8px; border-radius:50%; background:currentColor; opacity:0.3;}
+  .dot.on{opacity:1;}
+
+  canvas#confetti{position:fixed; inset:0; pointer-events:none; z-index:50;}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="page active" id="p1">
+  <div class="eyebrow">a small website, for one person</div>
+  <h1>hey <span>Pheebee</span> 👀</h1>
+  <p>Darkwolf made you something. It's four pages long and it gets to the point eventually — promise.</p>
+  <div class="torn-note">psst — click through, don't skip to the end. it's better in order.</div>
+  <button class="btn btn-coral" onclick="goTo('p2')">okay, keep going →</button>
+</div>
+
+<div class="page" id="p2">
+  <div class="eyebrow">02 — things i've clocked about you</div>
+  <h2>a few facts, for the record</h2>
+  <div class="fact-grid">
+    <div class="fact-card"><div class="n">01</div><p>You've got main character energy and you don't even try for it.</p></div>
+    <div class="fact-card"><div class="n">02</div><p>You make everyone in the group chat laugh at least once a day.</p></div>
+    <div class="fact-card"><div class="n">03</div><p>You're weirdly good at making school feel less like school.</p></div>
+    <div class="fact-card"><div class="n">04</div><p>I think about texting you way more than I'll ever admit out loud. until now.</p></div>
+  </div>
+  <button class="btn btn-coral" onclick="goTo('p3')">there's more →</button>
+</div>
+
+<div class="page" id="p3">
+  <div class="eyebrow">03 — why you, specifically</div>
+  <h2>the actual reasons</h2>
+  <div class="reason-list">
+    <div class="reason"><span class="mark">＋</span><span>You're the kind of funny that sneaks up on people — dry, then suddenly you've got the whole room.</span></div>
+    <div class="reason"><span class="mark">＋</span><span>You remember small stuff people say. that's rarer than it sounds.</span></div>
+    <div class="reason"><span class="mark">＋</span><span>I genuinely look forward to seeing you at school, and I've stopped pretending I don't.</span></div>
+    <div class="reason"><span class="mark">＋</span><span>okay this is the part where I stop stalling.</span></div>
+  </div>
+  <button class="btn btn-coral" onclick="goTo('p4')">alright, ask me already →</button>
+</div>
+
+<div class="page" id="p4">
+  <h2>Pheebee, will you be my gf?</h2>
+  <p>no pressure. just Darkwolf, being honest, on a website he probably spent too long on.</p>
+  <div class="ask-row">
+    <button id="yesBtn" onclick="sayYes()">yes 🥹</button>
+    <button id="noBtn" onmouseover="dodge()" ontouchstart="dodge()" onclick="dodge()">no</button>
+  </div>
+  <div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div>
+</div>
+
+<div class="page" id="successPage">
+  <h2>okay wait, really??</h2>
+  <p>best answer I've gotten all year. talk soon, Pheebee 🐺💛</p>
+</div>
+
+<script>
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function dodge(){
+  const btn = document.getElementById('noBtn');
+  const maxX = Math.min(160, window.innerWidth * 0.3);
+  const maxY = 40;
+  const x = (Math.random() - 0.5) * 2 * maxX;
+  const y = (Math.random() - 0.5) * 2 * maxY;
+  btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+}
+
+async function sayYes(){
+  goTo('successPage');
+  launchConfetti();
+  try{
+    await window.storage.set('pheebee_answer', JSON.stringify({
+      answer: 'yes', time: Date.now()
+    }), true);
+  }catch(e){ /* if storage fails, the page itself still shows the yes */ }
+}
+
+function launchConfetti(){
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#FF6F5E','#FFC857','#3FBF9F','#243B55','#ffffff'];
+  const pieces = [];
+  for(let i=0;i<140;i++){
+    pieces.push({
+      x: Math.random()*canvas.width,
+      y: -20 - Math.random()*canvas.height*0.5,
+      w: 6+Math.random()*6,
+      h: 8+Math.random()*8,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      speed: 2+Math.random()*3,
+      drift: (Math.random()-0.5)*2,
+      rot: Math.random()*360,
+      rotSpeed: (Math.random()-0.5)*8
+    });
+  }
+  let frames = 0;
+  function frame(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.y += p.speed;
+      p.x += p.drift;
+      p.rot += p.rotSpeed;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    });
+    frames++;
+    if(frames < 260) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  frame();
+}
+
+window.addEventListener('resize', ()=>{
+  const canvas = document.getElementById('confetti');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
